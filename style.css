@@ -1,0 +1,119 @@
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Cormorant Garamond', serif;
+  background-color: #0f0f0f;
+  color: #e0dcd5;
+}
+
+/* Заголовок по центру с декоративными элементами */
+.page-header {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 2.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #fff, #b89a6a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(184, 154, 106, 0.4);
+}
+
+.social-icons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Сетка галереи: 3 колонки на десктопе, 2 на планшетах, 1 на мобильных */
+.gallery-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  padding: 40px 20px;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Карточка элемента */
+.grid-item {
+  position: relative;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.grid-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6);
+  border-color: #b89a6a;
+}
+
+/* Изображение в карточке */
+.grid-item img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Подписи: дата и просмотры */
+.item-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #111;
+  border-top: 1px solid #222;
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.item-meta span {
+  display: block;
+}
+
+.item-date {
+  font-weight: 600;
+  color: #b89a6a;
+}
+
+.item-views {
+  color: #888;
+}
+
+/* Футер */
+.page-footer {
+  padding: 30px 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #555;
+  border-top: 1px solid #222;
+}
+
+/* Адаптив для мобильных */
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    padding: 20px 16px;
+  }
+
+  .page-header h1 {
+    font-size: 2rem;
+  }
+}
